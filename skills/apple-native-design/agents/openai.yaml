@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Native Design"
+  short_description: "Build and review native Apple interfaces with the HIG"
+  default_prompt: "Use $apple-native-design to review this screen's navigation, controls, and accessibility on the supported Apple platforms."

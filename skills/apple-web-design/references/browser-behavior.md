@@ -1,0 +1,41 @@
+# Browser controls and verification
+
+## Map intent to browser behavior
+
+| Intent | Implementation | Interaction probe |
+| --- | --- | --- |
+| Open a destination | Use an anchor with a real href. Give a router link the same behavior, including history. Mark the current page with `aria-current="page"` when appropriate. | Open in a new tab and return with browser Back. Check the destination, selected item, and scroll position where the task expects continuity. |
+| Toggle a preference | Associate a checkbox with a visible label. Style its surrounding row and keep the input operable. Persist the underlying value as the product requires. | Click the label, then focus the input and press Space. Inspect its accessible name and checked state. |
+| Edit in a modal sheet | Use a labeled native `dialog` opened with `showModal()` or the project's accessible dialog primitive. Choose initial focus, support Escape, and restore focus to the invoker or a logical successor. Coordinate dismissal with unsaved edits. | Tab and Shift+Tab stay in the modal. Escape and Cancel follow the same draft policy. Focus returns somewhere usable. [WAI dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
+| Disclose a navigation group | Use a button with an accessible name and synchronized expanded state. Keep ordinary site navigation as links. | Open and close with a keyboard. Closed content leaves the tab order. Focus remains visible at narrow widths. |
+
+## Translucency that survives real content
+
+Apple's native material guidance puts controls in a distinct layer above content. In a browser, give a sticky bar a solid readable background first. Consider a translucent enhancement when seeing content move beneath the bar actually helps orientation. The following CSS is a web adaptation. Match tokens to the product and verify the foreground over the brightest and darkest items in the scroll path. [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+
+```css
+.site-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  color: CanvasText;
+  background: Canvas;
+}
+@supports (backdrop-filter: blur(1rem)) {
+  @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    .site-bar {
+      background: color-mix(in srgb, Canvas 94%, transparent);
+      backdrop-filter: blur(1rem);
+    }
+  }
+}
+```
+
+Set the document's supported color schemes when the project has light and dark themes. Browsers that lack the media feature use the solid declaration. Account for a sticky bar in anchor scrolling, and tab through the page to check that it never covers the focused control. [Reduced transparency](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency)
+
+## Test what the visual treatment might break
+
+- **Readability.** Measure body text over the actual rendered background, including scrolled and dark states. WCAG AA generally calls for 4.5:1 for normal text and 3:1 for large text. Keep a visible focus indicator, and communicate errors with text as well as color. [Contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- **Reflow.** For a vertically scrolling page, try 320 CSS px width or 400% zoom from 1280 CSS px. Reading and operating ordinary content should require scrolling in one dimension. Keep genuinely two-dimensional content, such as a large data table, scrollable within its own region. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+- **Pointer targets.** Inspect the clickable rectangle around an icon. WCAG 2.2 AA uses 24 × 24 CSS px with specific exceptions, including spacing. Allow more room for frequently tapped actions when the layout permits. Native control sizes are expressed in points and have their own platform guidance. [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+- **Motion.** Start with content visible and usable. Enable decorative parallax or scroll reveals only when the user allows motion. With reduced motion enabled or an animation interrupted, confirm all content, controls, and final states remain available. [Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)

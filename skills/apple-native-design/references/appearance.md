@@ -1,0 +1,47 @@
+# Materials, type, and artwork
+
+## Decide what occupies each layer
+
+Identify the content a person came to see and the controls used to move through it. A photo, note, or settings row belongs to the content layer. Use alignment, grouping, or a standard background to organize that layer. Reserve Liquid Glass for appropriate controls and navigation above content. Let a system bar supply its own surface and scroll-edge treatment. [Materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/)
+
+For an existing app, build with the intended SDK and inspect the system toolbar against scrolling content. Look for a legacy opaque bar background, custom blur view, or tint overriding the system treatment. Remove the override locally and compare before adding any effect. If a custom floating action genuinely needs glass, check the platform availability of the system button style or glass API. Preserve a standard accessible button on earlier releases. Regular glass is the appropriate starting point for text controls. Clear glass warrants a rich background and a legibility check over its lightest frames. [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) · [Custom SwiftUI controls](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views)
+
+**Example.** On a photo viewer, leave the photo uninterrupted. Put Share in the system toolbar. Scroll from a dark night photo to a white sky and check the glyph in both cases. A persistent failure belongs to the toolbar's backing or foreground treatment. Tinting every photo would change the content the person is evaluating.
+
+### A custom action on iOS
+
+If a camera overlay already needs a standalone button, use the standard glass button style where available. Keep the action and accessible title identical on older systems. A toolbar item generally gets its platform treatment from the toolbar itself. This example assumes an SDK that includes the glass style and an iOS 16 or later deployment target. [Adoption guide](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass)
+
+```swift
+import SwiftUI
+
+struct CameraControlsButton: View {
+    let openControls: () -> Void
+
+    private var control: some View {
+        Button(action: openControls) {
+            Label("Camera controls", systemImage: "slider.horizontal.3")
+        }
+    }
+
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            control.buttonStyle(.glass)
+        } else {
+            control.buttonStyle(.borderedProminent)
+        }
+    }
+}
+```
+
+## Express hierarchy with semantic roles
+
+Use framework text styles for title, body, and supporting information. Keep the relative reading order when larger text pushes a trailing value below its label. A custom font needs scaling relative to the intended text style. Use semantic foreground and background colors so the system can resolve them across appearances. Pair color-coded states with a word or a recognizable shape. Test brand colors in dark and increased-contrast appearances. [Typography](https://developer.apple.com/design/human-interface-guidelines/typography) · [Color](https://developer.apple.com/design/human-interface-guidelines/color)
+
+## Choose the artwork pipeline
+
+| Need | Action |
+| --- | --- |
+| A familiar interface action | Look up an SF Symbol by meaning, verify its platform and release availability, and pair its weight and size with nearby text. Use a visible text label when the action would be ambiguous. Supply an accessible action name for an icon-only control. [SF Symbols](https://developer.apple.com/sf-symbols/) |
+| An original app identity | Design a recognizable silhouette at small sizes. Separate foreground and background artwork so Icon Composer can apply lighting and treatments. Preview supported appearances and the actual target's mask. [App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) · [Icon Composer](https://developer.apple.com/icon-composer/) |
+| A design handoff or layout comparison | Select the official Figma or Sketch kit for the platform and OS generation being designed. Use it to compare component structure and proportions. Obtain Apple files and their usage terms from the source. [Apple Design Resources](https://developer.apple.com/design/resources/) |

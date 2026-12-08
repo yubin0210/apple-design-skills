@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Web Design"
+  short_description: "Design responsive Apple-inspired web interfaces"
+  default_prompt: "Use $apple-web-design to implement an Apple-inspired interface for this page and verify its responsive and keyboard behavior."
