@@ -1,6 +1,6 @@
 ---
 name: apple-web-design
-description: Design, implement, or review Apple-inspired websites and web app interfaces in HTML, CSS, or a web framework. Use when the user asks for Apple-style visual hierarchy, responsive product storytelling, or restrained translucent navigation in a browser.
+description: Design, implement, or review Apple-inspired websites and web app interfaces in HTML, CSS, or a web framework. Use for browser-rendered pages, including React sites viewed on iPhone, when the user asks for Apple-style visual hierarchy, responsive product storytelling, or restrained translucent navigation in a browser.
 ---
 
 # Apple-inspired web design
@@ -16,6 +16,8 @@ Identify the page's job and inspect the existing design tokens, components, rout
 | Help someone perform a task | Lead with the working surface and its primary control. Keep filters, selection, and the active item in context. Preserve density where it helps comparison. | Can a person complete the same task with keyboard, touch, and browser Back where navigation is involved? |
 
 For responsive composition, typography, and measured examples, read [Reading the Apple Design page](references/composition.md). For a sticky bar, settings form, dialog, or accessibility review, read [Browser controls and verification](references/browser-behavior.md).
+
+For an executable example of a product overview and its working surface, open the [photo study](examples/viewer/index.html) and compare its [viewer](examples/viewer/viewer.html).
 
 Use HTML semantics for the interaction. A destination has an href, a command has a button, and a Boolean setting has a labeled input. Translate Apple visual ideas through the project's CSS and browser behavior. The HIG describes native platforms. When explaining a choice, identify whether it comes from a HIG principle, an observed Apple webpage, a web standard, or this project's design judgment.
 

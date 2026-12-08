@@ -30,3 +30,11 @@ struct SyncPreferences: View {
 ```
 
 Open the form inside its existing navigation container. Toggle once, navigate back, and return. Verify the value against the app's storage policy. With VoiceOver, the label and switch state should be available together. A source inspection or successful build alone cannot establish the spoken result. [Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector)
+
+## Review example: an iPad editing sheet
+
+Illustrative finding from a view that creates its edit draft inside the regular-width branch:
+
+> In the collection screen, opening a sheet copies the title into state owned by the two-column view. Narrow the window with an unsaved draft: removing that branch also removes its sheet and edit session. Move the draft and sheet presenter to the parent that survives both widths. Reopen the editor, change the title, resize in both directions, then Cancel and confirm the original title. Repeat with Save and verify one update.
+
+Tie a review finding to the actual owning view or file. If resizing has only been reasoned about from the code, give these steps as a proposed reproduction and mark the result as untested.

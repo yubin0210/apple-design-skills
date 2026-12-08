@@ -43,3 +43,9 @@ These values are a starting point for a collection of entries with a title, thum
 ```
 
 Check at the first width where a title wraps, at a narrow viewport with enlarged text, and with one item missing its image. Use the document's heading hierarchy for the title levels. If a full card is clickable, give it one clear destination and keep independent controls outside the link.
+
+## Compare two pages for one photograph
+
+Open the [overview](../examples/viewer/index.html) and follow **Open photo viewer** to the [workspace](../examples/viewer/viewer.html). Both pages use the same image, caption and mission credit. The overview gives the photograph and its title room to introduce the subject. The workspace moves the identifying text above the image and keeps zoom and favorite at hand in a disclosure. Browser Back returns to the introduction.
+
+Try editing the caption at 320 CSS px, dismiss with Escape, and tab from the restored Edit button. Switch on reduced transparency and inspect the floating controls over the image. The demo keeps edits and favorites for the current page session. These choices illustrate a browser interpretation of Apple's visual hierarchy.

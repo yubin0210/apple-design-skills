@@ -45,3 +45,14 @@ Use framework text styles for title, body, and supporting information. Keep the 
 | A familiar interface action | Look up an SF Symbol by meaning, verify its platform and release availability, and pair its weight and size with nearby text. Use a visible text label when the action would be ambiguous. Supply an accessible action name for an icon-only control. [SF Symbols](https://developer.apple.com/sf-symbols/) |
 | An original app identity | Design a recognizable silhouette at small sizes. Separate foreground and background artwork so Icon Composer can apply lighting and treatments. Preview supported appearances and the actual target's mask. [App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) · [Icon Composer](https://developer.apple.com/icon-composer/) |
 | A design handoff or layout comparison | Select the official Figma or Sketch kit for the platform and OS generation being designed. Use it to compare component structure and proportions. Obtain Apple files and their usage terms from the source. [Apple Design Resources](https://developer.apple.com/design/resources/) |
+
+## Expand a tool group over a photograph
+
+In the [runnable SwiftUI viewer](../examples/viewer/PhotoViewer.swift), the system toolbar owns the caption command. The floating disclosure, zoom and favorite buttons share a glass container on iOS 26+. Their state belongs to the viewer so collapsing the group keeps the selected zoom and favorite.
+
+1. Give each action a button and a stable semantic identity. Size the hit area, then apply `glassEffect` to that finished shape. Enable interactive glass on custom controls and keep an accessible action name as the visible symbol changes.
+2. Put the sibling effects in one `GlassEffectContainer`. Its spacing controls how close the glass surfaces must be before they join. Compare it with the gap in the stack. Increase the container spacing if the surfaces should join sooner.
+3. Associate each surface with its own `glassEffectID` in one namespace. Animate the group membership change. With Reduce Motion enabled, commit the same state directly. With Reduce Transparency enabled or on an older OS, present the same controls on opaque backgrounds.
+4. On the target runtime, expand the group, change zoom, collapse, then reopen. Check the button's accessible action and the retained zoom. Repeat over the brightest part of the photo. Verify the spoken result with VoiceOver on the intended device.
+
+Open [PhotoStudy.xcodeproj](../examples/viewer/PhotoStudy.xcodeproj) in Xcode with the iOS 26 SDK or newer. Select an iPhone simulator and run. Use Product → Test to exercise disclosure, zoom, favorite, Cancel and Save. [Apple's custom glass guidance](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views)

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo viewer — The Blue Marble</title>
+<link rel="stylesheet" href="study.css">
+<script src="viewer.js" defer></script>
+<header class="mast"><a class="name" href="index.html">Photo study</a><nav aria-label="Photo study"><a href="index.html">Overview</a><a aria-current="page" href="viewer.html">Viewer</a></nav></header>
+<main class="workspace">
+  <div class="viewer-heading"><div><p class="mission">Apollo 17 <span>·</span> December 1972</p><h1 id="caption">The Blue Marble</h1></div><button id="edit">Edit caption</button></div>
+  <figure class="work">
+    <div class="stage"><img src="earth.jpg" alt="Earth seen from Apollo 17, with Africa and Antarctica in sunlight" width="1280" height="1280" id="photo">
+      <div class="tools">
+        <button id="disclose" aria-expanded="false" aria-controls="actions">Tools</button>
+        <div id="actions" hidden>
+          <button id="zoom" aria-pressed="false">Zoom</button>
+          <button id="favorite" aria-pressed="false">Favorite</button>
+        </div>
+      </div>
+    </div>
+    <figcaption>NASA / Apollo 17 crew</figcaption>
+  </figure>
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog" id="form">
+      <h2 id="dialog-title">Edit caption</h2>
+      <label for="draft">Caption</label><input id="draft" required autofocus>
+      <div class="form-actions"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+</main>
+</html>

@@ -39,3 +39,11 @@ Set the document's supported color schemes when the project has light and dark t
 - **Reflow.** For a vertically scrolling page, try 320 CSS px width or 400% zoom from 1280 CSS px. Reading and operating ordinary content should require scrolling in one dimension. Keep genuinely two-dimensional content, such as a large data table, scrollable within its own region. [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - **Pointer targets.** Inspect the clickable rectangle around an icon. WCAG 2.2 AA uses 24 × 24 CSS px with specific exceptions, including spacing. Allow more room for frequently tapped actions when the layout permits. Native control sizes are expressed in points and have their own platform guidance. [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - **Motion.** Start with content visible and usable. Enable decorative parallax or scroll reveals only when the user allows motion. With reduced motion enabled or an animation interrupted, confirm all content, controls, and final states remain available. [Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion)
+
+## Review example: a caption editor
+
+Illustrative review of a viewer that writes through to the caption on every keystroke:
+
+> In the editor's input handler, typing replaces the visible caption immediately. Open Edit, change the title, press Escape, then reopen it: the canceled title is now the starting value. Keep the draft inside the form and update the photo on Save. Try Escape, the visible Cancel button, and Save in separate runs. After each dismissal, Tab should continue from the Edit control.
+
+When reviewing a translucent toolbar, capture the state in which a problem occurs (for example, over a white cloud in light appearance). Test the same action with reduced transparency. Keep the control usable on browsers that ignore the preference query by starting from an opaque surface.

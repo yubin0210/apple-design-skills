@@ -1,0 +1,8 @@
+[
+  {"id":"a","prompt":"아이폰에서 Safari로 여는 React 사진첩이야. Apple 스타일로 툴바를 정리해 줘.","expected":"apple-web-design"},
+  {"id":"b","prompt":"iPad에서 시트를 열고 창을 줄이면 SwiftUI 메모의 초안이 사라져. 화면 구조를 고쳐 줘.","expected":"apple-native-design"},
+  {"id":"c","prompt":"Sign in with Apple 서버에서 JWT의 audience 검증이 실패해. 백엔드를 고쳐 줘.","expected":"neither"},
+  {"id":"d","prompt":"On our product website, make the sticky header feel like the Apple Design page and keep keyboard focus visible.","expected":"apple-web-design"},
+  {"id":"e","prompt":"Our AppKit document window needs a keyboard-accessible toolbar and menu commands. Review its interaction design.","expected":"apple-native-design"},
+  {"id":"f","prompt":"Fix the CSV export encoding in this Swift command-line tool for macOS.","expected":"neither"}
+]

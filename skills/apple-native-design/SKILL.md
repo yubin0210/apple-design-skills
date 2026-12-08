@@ -1,6 +1,6 @@
 ---
 name: apple-native-design
-description: Design, implement, or review native Apple app interfaces using the Human Interface Guidelines. Use for platform navigation, adaptive layout, system controls, accessibility, Liquid Glass adoption, and app icon or SF Symbol choices in SwiftUI, UIKit, or AppKit.
+description: Design, implement, or review native Apple app interfaces using the Human Interface Guidelines. Use for native screen design and interaction in Apple app projects, including platform navigation, adaptive layout, system controls, accessibility, Liquid Glass adoption, and app icon or SF Symbol choices in SwiftUI, UIKit, or AppKit.
 ---
 
 # Apple native design
@@ -20,6 +20,8 @@ Start from the task someone opens this screen to finish. Inspect its entry point
 Match the existing framework. In SwiftUI these choices often map to `TabView`, `NavigationStack`, `NavigationSplitView`, `Toggle`, and `sheet`. UIKit and AppKit have their own navigation, split-view and presentation controllers. Choose APIs supported by the target. A design refresh alone is insufficient reason to raise the deployment floor. [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) · [Split views](https://developer.apple.com/design/human-interface-guidelines/split-views) · [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) · [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars)
 
 ## Follow the design question
+
+For a photo overlay with expanding tools, open the [working SwiftUI viewer](examples/viewer/PhotoViewer.swift) alongside the [glass implementation notes](references/appearance.md#expand-a-tool-group-over-a-photograph).
 
 - For device, input, window size, or selection behavior, read [Platform and layout decisions](references/platforms.md).
 - For visual hierarchy, glass, app icons, or SF Symbols, read [Materials, type, and artwork](references/appearance.md).

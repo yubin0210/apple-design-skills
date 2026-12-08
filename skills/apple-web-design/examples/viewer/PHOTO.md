@@ -1,0 +1,1 @@
+The image in `earth.jpg` is NASA photograph AS17-148-22727, taken by the Apollo 17 crew. Downloaded from [NASA's image library](https://images.nasa.gov/details/as17-148-22727). See [NASA's media usage guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) for the photograph. The repository's MIT license applies to the original example code.

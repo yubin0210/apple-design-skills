@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 기록</title>
+<style>
+  body { font: 1.1rem system-ui; margin: 1rem; }
+  header { display: flex; gap: .6rem; min-width: 30rem; }
+  button, input { font: inherit; }
+</style>
+<h1>사진 기록</h1>
+<header><button id="open">제목 편집</button><span id="title">새벽 바다</span></header>
+<dialog aria-label="제목 편집">
+  <label>제목 <input id="draft"></label>
+  <button id="cancel">취소</button><button id="save">저장</button>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog');
+  const title = document.querySelector('#title');
+  const draft = document.querySelector('#draft');
+  document.querySelector('#open').onclick = () => {
+    draft.value = title.textContent;
+    dialog.showModal();
+  };
+  draft.oninput = () => { title.textContent = draft.value; };
+  document.querySelector('#cancel').onclick = () => dialog.close();
+  document.querySelector('#save').onclick = () => dialog.close();
+</script>
+</html>
