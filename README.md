@@ -9,41 +9,67 @@ Two independent skills for coding agents that design, implement, and review user
 
 ## Install
 
-Run the command for your project from its root directory.
+Choose your coding agent below and run the command for the skill you want from your project root. These commands use Node.js and npm (`npx`) and install into the current project. Add `--global` to a command to make that skill available across projects for your user account.
 
-**Native Apple apps**
-
-```sh
-npx skills add yubin0210/apple-design-skills --skill apple-native-design
-```
-
-**Websites and web apps**
+### Codex
 
 ```sh
-npx skills add yubin0210/apple-design-skills --skill apple-web-design
+# Native Apple apps
+npx skills add yubin0210/apple-design-skills --agent codex --skill apple-native-design -y
+
+# Websites and web apps
+npx skills add yubin0210/apple-design-skills --agent codex --skill apple-web-design -y
 ```
 
-For a manual installation, clone the repository and copy the entire skill directory. This example installs the native skill for the current Codex user. Set `skill=apple-web-design` to install the web skill instead.
+In the Codex CLI or IDE extension, type `$` to select the installed skill, or enter `/skills` to see the list. [Codex skills](https://developers.openai.com/codex/skills/)
+
+### Claude Code
 
 ```sh
-skill=apple-native-design
-mkdir -p ~/.agents/skills
-cp -R "skills/$skill" ~/.agents/skills/
+# Native Apple apps
+npx skills add yubin0210/apple-design-skills --agent claude-code --skill apple-native-design -y
+
+# Websites and web apps
+npx skills add yubin0210/apple-design-skills --agent claude-code --skill apple-web-design -y
 ```
 
-For a project-local installation, copy the folder into the project's `.agents/skills/`. For another agent, use its skill directory. Each skill is self-contained.
+In Claude Code, enter `/apple-native-design` or `/apple-web-design` followed by your request. [Claude Code skills](https://code.claude.com/docs/en/skills)
+
+### Google Antigravity
+
+```sh
+# Native Apple apps
+npx skills add yubin0210/apple-design-skills --agent antigravity --skill apple-native-design -y
+
+# Websites and web apps
+npx skills add yubin0210/apple-design-skills --agent antigravity --skill apple-web-design -y
+```
+
+In the Antigravity App or CLI, enter `/apple-native-design` or `/apple-web-design`. If the CLI was open during installation, run `/skills reload`. In the standalone IDE, check **Customizations** in the agent side panel for the installed skill. [Antigravity skills](https://antigravity.google/docs/skills/)
+
+### Manual installation and other agents
+
+Clone this repository and copy the entire `skills/apple-native-design` or `skills/apple-web-design` folder into one of the directories below. Create the destination directory if needed. The resulting path should end in, for example, `apple-web-design/SKILL.md`, with its `references/` and `examples/` folders alongside it.
+
+| Agent | Project directory (relative to the project root) | User directory (all projects) |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Google Antigravity | `.agents/skills/` | `~/.gemini/config/skills/` |
+
+For another agent supported by the installer, use its `--agent` identifier with either skill. [Installer's supported agents and directories](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
 ## Try a prompt
 
-**Native app**
+Invoke the skill using your agent's syntax above, then describe the task in your project's language.
+
+**Native app** (Codex example)
 
 > $apple-native-design Review the iPad navigation in this SwiftUI notes app. When I narrow the window and widen it again, the selected note disappears. Find the cause, fix it, and tell me which behavior you verified.
 
-**Web**
+**Web** (Claude Code or Antigravity App/CLI example)
 
-> $apple-web-design Build a product page for this audio editor. Show how to select a range on a real waveform in the first screen. Keep the demo instructions and the link to try it accessible on small screens and with reduced motion enabled.
-
-The instructions are in English. You can prompt the agent in the language you use in your project.
+> /apple-web-design Build a product page for this audio editor. Show how to select a range on a real waveform in the first screen. Keep the demo instructions and the link to try it accessible on small screens and with reduced motion enabled.
 
 ## What changed between v0.1.0 and v0.2.0?
 
