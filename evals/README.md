@@ -2,9 +2,9 @@
 
 ## 처음부터 만든 앱과 코드 리뷰
 
-별자리 차트와 확장형 도구를 미적용·이전 공개판·이번 공개판으로 각각 두 번 생성했습니다. 중간 수정안도 한 번씩 실행해 지침을 어디에 담았을 때 차이가 나는지 살폈습니다. [비교 영상, 결과표, 환경과 재현 절차](field-study/README.md)
+별자리 차트와 확장형 도구를 스킬 미적용·v0.1.0·v0.2.0 조건에서 각각 두 번 생성했습니다. 실험용 v0.2.0-dev.1도 플랫폼마다 한 번씩 실행해 지침을 어디에 담았을 때 차이가 나는지 살폈습니다. [비교 영상, 결과표, 환경과 재현 절차](field-study/README.md)
 
-닫힌 도구 막대의 키보드 사용성을 검토하는 별도 과제에서는 세 응답 모두 숨은 컨트롤이 Tab 순서에 남는 문제를 발견했습니다. Chrome에서 초기 상태로 Tab 세 번 후 Space를 누르면 접힌 패널의 Grid가 켜지는 것을 확인했습니다. [HTML](web-review/toolbar.html) · [요청](web-review/prompt.txt) · [미적용](web-review/outputs/baseline.md) · [이전 공개판](web-review/outputs/published.md) · [이번 공개판](web-review/outputs/final.md)
+닫힌 도구 막대의 키보드 사용성을 검토하는 별도 과제에서는 세 응답 모두 숨은 컨트롤이 Tab 순서에 남는 문제를 발견했습니다. Chrome에서 초기 상태로 Tab 세 번 후 Space를 누르면 접힌 패널의 Grid가 켜지는 것을 확인했습니다. [HTML](web-review/toolbar.html) · [요청](web-review/prompt.txt) · [미적용](web-review/outputs/baseline.md) · [v0.1.0](web-review/outputs/published.md) · [v0.2.0](web-review/outputs/final.md)
 
 ## 사진 뷰어 실행
 
@@ -15,7 +15,7 @@ open skills/apple-web-design/examples/viewer/index.html
 open skills/apple-native-design/examples/viewer/PhotoStudy.xcodeproj
 ```
 
-Xcode에서는 **PhotoStudy** 스킴과 iPhone 시뮬레이터를 선택해 Run 또는 Test를 실행하세요. iOS 26 이상의 SDK가 필요하고 앱의 최소 배포 대상은 iOS 16입니다. iOS 26 이상에서 유리 컨트롤을, 이전 버전에서 불투명 컨트롤을 확인할 수 있습니다. 앱과 웹 모두 현재 뷰에서만 편집값을 보관합니다. 사진은 NASA / Apollo 17 crew에 귀속됩니다. [사진 원본](https://images.nasa.gov/details/as17-148-22727)
+Xcode에서는 **PhotoStudy** 스킴과 iPhone 시뮬레이터를 선택해 Run 또는 Test를 실행하세요. iOS 26 이상의 SDK가 필요하고 앱의 최소 배포 대상은 iOS 16입니다. iOS 26 이상에서 유리 컨트롤을, iOS 26 미만의 지원 기기에서 불투명 컨트롤을 확인할 수 있습니다. 앱과 웹 모두 현재 뷰에서만 편집값을 보관합니다. 사진은 NASA / Apollo 17 crew에 귀속됩니다. [사진 원본](https://images.nasa.gov/details/as17-148-22727)
 
 웹 자동 확인은 Python 3, Playwright와 로컬 Google Chrome을 사용합니다. 테스트 의존성은 스킬 설치와 별도입니다. 다음 명령은 저장소 루트에서 실행합니다.
 
