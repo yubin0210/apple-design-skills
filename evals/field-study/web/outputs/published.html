@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080f19">
+<title>Orion · Sidereal</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --ink:#eef3f6; --muted:#acb9c8; --gold:#f1c180; font-family:system-ui,sans-serif }
+body { margin:0; color:var(--ink); background:#080f19 }
+main { min-height:100svh; display:flex; flex-direction:column; position:relative; isolation:isolate; background:radial-gradient(ellipse at 55% 40%,#1b2b40 0,#0d1827 48%,#080f19 88%) }
+main::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.18; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 170'%3E%3Cg fill='%23c1d6ee'%3E%3Ccircle cx='42' cy='17' r='0.8'/%3E%3Ccircle cx='117' cy='84' r='0.6'/%3E%3Ccircle cx='15' cy='139' r='0.5'/%3E%3Ccircle cx='167' cy='124' r='0.65'/%3E%3C/g%3E%3C/svg%3E"); background-size:210px 170px }
+header, footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-inline:clamp(1rem,5vw,5rem); padding-block:1.25rem; flex-wrap:wrap }
+header { border-bottom:1px solid #839db52d }
+.wordmark { display:inline-flex; align-items:center; gap:.65rem; font-weight:620; font-size:1.1rem; letter-spacing:-.035em }
+.wordmark svg { width:1.55rem; height:1.55rem; color:var(--gold) }
+.meta { font:500 .72rem/1.6 ui-monospace,monospace; letter-spacing:.09em; color:var(--muted) }
+.stage { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr); align-items:center; position:relative; padding:clamp(1.5rem,4vh,3rem) clamp(1rem,5vw,5rem); gap:.4rem }
+.field { align-self:end; padding-bottom:1.25rem }
+.field p { margin:0; color:var(--muted); font-size:.85rem }
+h1 { font-size:clamp(3rem,6.5vw,6.7rem); font-weight:530; letter-spacing:-.075em; line-height:1; margin:.4rem 0 .65rem }
+.map { width:100%; max-height:76svh; overflow:visible; display:block }
+.chart-label { font:13px system-ui,sans-serif; fill:#edf3fa; paint-order:stroke; stroke:#101a29; stroke-width:4; stroke-linejoin:round }
+.compass { font:12px ui-monospace,monospace; fill:#b5c1cd; text-anchor:middle; dominant-baseline:middle }
+.tool-group { position:absolute; z-index:1; right:clamp(1rem,5vw,5rem); top:clamp(1.5rem,4vh,3rem); max-width:calc(100% - 2rem); display:grid; justify-items:end; gap:.5rem }
+button, label { font:inherit }
+button { display:flex; align-items:center; gap:.65rem; border:1px solid #7c90a66b; background:#283749; color:var(--ink); border-radius:3rem; padding:.6rem 1rem; min-height:44px; cursor:pointer; font-weight:550 }
+button svg { width:1.1rem; height:1.1rem }
+button:hover,button[aria-expanded=true] { background:#37495a }
+.panel { width:min(15.5rem,100%); min-width:min(15.5rem,calc(100vw - 2rem)); padding:.5rem .85rem; background:#1e2c3c; border:1px solid #778da164; border-radius:1.1rem; box-shadow:0 12px 32px #02050a48 }
+@supports (backdrop-filter:blur(14px)) { @media (prefers-reduced-transparency:no-preference) and (forced-colors:none) { .panel { background:#243244e8; backdrop-filter:blur(14px) } } }
+.panel label { display:flex; align-items:center; justify-content:space-between; min-height:48px; gap:1rem; cursor:pointer; font-size:.9rem }
+.panel label+label { border-top:1px solid #8395a838 }
+input { appearance:none; position:relative; flex:none; width:2.3rem; height:1.4rem; margin:0; border:1px solid #92a3b4; border-radius:2rem; background:#405061; cursor:pointer }
+input::after { content:""; position:absolute; top:50%; left:.15rem; transform:translateY(-50%); width:.95rem; height:.95rem; border-radius:50%; background:#ecf1f6 }
+input:checked { background:var(--gold); border-color:var(--gold) }
+input:checked::after { left:auto; right:.15rem; background:#3d3021 }
+:focus-visible { outline:3px solid #ffcc85; outline-offset:3px }
+footer { border-top:1px solid #839db52d; font-size:.78rem; color:var(--muted) }
+footer span:first-child { display:flex; align-items:center; gap:.6rem }
+footer i { display:inline-block; border-radius:50%; width:.42rem; height:.42rem; background:var(--gold) }
+[hidden] { display:none !important }
+@media(max-width:760px) {
+ .stage { grid-template-columns:minmax(0,1fr); align-content:center; padding-block:5rem 1rem; gap:1.25rem }
+ .chart-label { font-size:19px }
+ .map { grid-row:1; width:min(100%,31rem); margin:auto; max-height:none }
+ .field { padding:0; align-self:start }
+ h1 { font-size:clamp(2.9rem,11vw,4rem) }
+ .tool-group { top:1rem }
+ header,footer { padding-block:1rem }
+}
+@media(max-width:360px) { .chart-label { font-size:21px } .meta { letter-spacing:.02em } }
+@media(forced-colors:active) { input { appearance:auto } input::after { display:none } .map { forced-color-adjust:none; background:#101b29; border-radius:50% } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="wordmark"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="18" r="10"/><ellipse cx="18" cy="18" rx="18" ry="5.5" transform="rotate(-42 18 18)"/><circle cx="29.5" cy="8.2" r="2" fill="currentColor"/></svg>Sidereal</div>
+<span class="meta">CELESTIAL ATLAS</span>
+</header>
+<section class="stage" aria-labelledby="field-title">
+<div class="field"><p>Constellation study</p><h1 id="field-title">Orion</h1><p>The Hunter</p></div>
+<svg class="map" viewBox="0 0 640 640" role="img" aria-labelledby="chart-title chart-description">
+<title id="chart-title">Orion star chart</title>
+<desc id="chart-description">North is up and east is left. Three close stars form Orion’s belt between Betelgeuse and Bellatrix at the shoulders, and Saiph and Rigel at the feet.</desc>
+<defs>
+<radialGradient id="sky"><stop stop-color="#253950"/><stop offset=".67" stop-color="#18283a"/><stop offset="1" stop-color="#101c2b"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="currentColor" stop-opacity=".8"/><stop offset=".18" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+<clipPath id="disc"><circle cx="320" cy="320" r="275"/></clipPath>
+</defs>
+<circle cx="320" cy="320" r="275" fill="url(#sky)" stroke="#748598" stroke-opacity=".48"/>
+<g id="scale" stroke="#909fac"></g>
+<g class="compass"><text x="320" y="18">N</text><text x="622" y="320">W</text><text x="320" y="622">S</text><text x="18" y="320">E</text></g>
+<g clip-path="url(#disc)">
+<g id="graticule" fill="none" stroke="#91a7bb" stroke-width=".65" opacity=".21"></g>
+<g id="background-stars"></g>
+<g id="connections" fill="none" stroke="#eac18a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden></g>
+<g id="bright-stars"></g><g id="annotations" class="chart-label" hidden></g>
+</g>
+</svg>
+<div class="tool-group">
+<button type="button" id="tools" aria-expanded="false" aria-controls="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 6h7m4 0h7M3 17h11m4 0h3"/><circle cx="12" cy="6" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg>Chart tools</button>
+<div class="panel" id="layers" role="group" aria-label="Chart layers" hidden>
+<label for="lines">Constellation lines<input type="checkbox" id="lines"></label>
+<label for="names">Star names<input type="checkbox" id="names"></label>
+</div></div>
+</section>
+<footer><span><i aria-hidden="true"></i>Equatorial chart</span><span class="meta">05h 35m &nbsp; −05° 23′</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+function draw(parent, tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name,value);
+  parent.append(el);
+  return el;
+}
+for (let degree=0; degree<360; degree+=2) {
+  const major = degree % 10 === 0;
+  draw(byId('scale'),'line',{x1:320,y1:36,x2:320,y2:major?28:33,transform:'rotate('+degree+' 320 320)','stroke-width':major?1.2:.7,opacity:major?.75:.4});
+}
+for (let i=-5; i<=5; i++) {
+  const coordinate=320+i*56;
+  draw(byId('graticule'),'path',{d:'M'+coordinate+' 20 Q'+(coordinate+i*9)+' 320 '+coordinate+' 620'});
+  draw(byId('graticule'),'path',{d:'M20 '+coordinate+' Q320 '+(coordinate+22)+' 620 '+coordinate});
+}
+let seed=5901;
+function random() { seed=(1664525*seed+1013904223)>>>0; return seed/4294967296 }
+for (let i=0; i<1400; i++) {
+  const x=random()*560+40, y=random()*560+40;
+  draw(byId('background-stars'),'circle',{cx:x,cy:y,r:.32+random()**3*1.1, fill:'#d4e2f3',opacity:.2+random()*.58});
+}
+// Positions use approximate right ascension in hours and declination in degrees.
+const stars=[
+  ['Betelgeuse',5.919,7.407,3.9,'#ffbd88'],
+  ['Bellatrix',5.419,6.350,3,'#d3e4ff'],
+  ['Mintaka',5.533,-.299,2.5,'#d5e8ff'],
+  ['Alnilam',5.604,-1.202,2.9,'#d7eaff'],
+  ['Alnitak',5.679,-1.943,2.7,'#d7e7ff'],
+  ['Saiph',5.796,-9.670,2.9,'#d4e4ff'],
+  ['Rigel',5.242,-8.202,4,'#e1eeff'],
+  ['Meissa',5.585,9.934,2.1,'#deeafe'],
+  ['Hatsya',5.590,-5.910,1.9,'#d9e2ff']
+];
+const points=stars.map(([name,ra,dec,size,color],index)=>{
+  const x=320+(5.59-ra)*250, y=318-dec*18;
+  const group=byId('bright-stars');
+  draw(group,'circle',{cx:x,cy:y,r:size*5.8,fill:'url(#halo)',color});
+  draw(group,'circle',{cx:x,cy:y,r:size,fill:color});
+  draw(group,'circle',{cx:x,cy:y,r:size*.47,fill:'#fff'});
+  const left=index===0||index===4||index===5;
+  const label=draw(byId('annotations'),'text',{x:x+(left?-9:9),y:y+(index===2?-8:index===3?19:1),'text-anchor':left?'end':'start'});
+  label.textContent=name;
+  return x+','+y;
+});
+for (const path of [[0,7,1,2,6],[0,4,5],[4,3,2],[5,6],[3,8]]) {
+  draw(byId('connections'),'polyline',{points:path.map(i=>points[i]).join(' ')});
+}
+const opener=byId('tools'), panel=byId('layers');
+function disclose(open) {
+  panel.hidden=!open;
+  opener.setAttribute('aria-expanded',String(open));
+}
+opener.addEventListener('click',()=>disclose(panel.hidden));
+opener.parentElement.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && !panel.hidden) {
+    event.preventDefault();
+    disclose(false);
+    opener.focus();
+  }
+});
+for (const [control,layer] of [['lines','connections'],['names','annotations']]) {
+  const input=byId(control);
+  const update=()=>byId(layer).toggleAttribute('hidden',!input.checked);
+  input.addEventListener('change',update);
+  update();
+}
+</script>
+</body>
+</html>

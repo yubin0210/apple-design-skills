@@ -24,8 +24,14 @@ with sync_playwright() as runtime:
         expect(zoom).to_have_attribute("aria-pressed", "true")
         page.get_by_role("button", name="Favorite").click()
         expect(page.get_by_role("button", name="Favorite")).to_have_attribute("aria-pressed", "true")
-        tools.click()
+        zoom.focus()
+        page.keyboard.press("Escape")
+        expect(tools).to_be_focused()
+        expect(tools).to_have_attribute("aria-expanded", "false")
         expect(zoom).to_be_hidden()
+        tools.click()
+        expect(zoom).to_have_attribute("aria-pressed", "true")
+        tools.click()
 
         edit = page.get_by_role("button", name="Edit caption")
         for dismissal in ("Escape", "Cancel", "Save"):

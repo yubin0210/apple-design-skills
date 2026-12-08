@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Orion · Sidereal Atlas</title>
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #070e1a; color: #eef2f7 }
+body { margin: 0 }
+main { isolation: isolate; position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: clip; background: radial-gradient(ellipse at 51% 45%, #152437 0%, #0d1929 47%, #070e1a 84%) }
+header, footer { margin-inline: clamp(1rem, 4vw, 4rem); position: relative; z-index: 1 }
+header { display: flex; gap: 0.7rem; align-items: center; min-height: 4.25rem; border-bottom: 1px solid #8598ac48; font-size: .94rem; font-weight: 600; letter-spacing: -.03em }
+.mark { width: 1.65rem; height: 1.65rem; color: #e6ba89 }
+.plate { position: absolute; inset: 6.15rem auto auto clamp(1rem, 4vw, 4rem); z-index: 1; pointer-events: none }
+.kicker, .axis, .chart-key { font-family: ui-monospace, monospace; font-size: .69rem; letter-spacing: .13em; font-weight: 550; text-transform: uppercase; color: #e8bb8c }
+h1 { font: normal clamp(3.4rem, 6vw, 5.9rem)/1 Georgia, serif; letter-spacing: -.075em; margin: .45rem 0 .65rem }
+.plate p { margin: 0; color: #b5c3d2; font-size: .87rem }
+.sky { display: grid; flex: 1; align-content: center; justify-items: center; position: relative; padding-block: 1.75rem 1rem }
+.chart { width: min(79vw, 79vh, 52rem); height: auto; display: block; overflow: visible }
+.mesh { stroke: #425c70; fill: none; opacity: .55 }
+.frame { fill: none; stroke: #6c8190; opacity: .85 }
+.coordinates { fill: #aebfcc; font: 10px ui-monospace, monospace; letter-spacing: 1.3px }
+.star-name { fill: #f9e6d1; font: 14px system-ui, sans-serif; paint-order: stroke; stroke: #101d2d; stroke-width: 3px; stroke-linejoin: round }
+footer { border-top: 1px solid #8598ac48; min-height: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .75rem 0 max(.75rem,env(safe-area-inset-bottom)); color: #b0bfce; font-size: .73rem }
+footer .axis { color: #a9b9c9; font-size: .65rem }
+.dock { position: absolute; bottom: 1rem; right: clamp(1rem, 4vw, 4rem); display: grid; justify-items: end; z-index: 2; max-width: calc(100% - 2rem) }
+button, label { font: inherit }
+#tools, .panel { color: #f1f5f9; background: #223143; border: 1px solid #748496; box-shadow: 0 .45rem 1.3rem #0005 }
+#tools { display: flex; align-items: center; justify-content: center; gap: .65rem; padding: .67rem 1.05rem; min-height: 2.85rem; border-radius: 2rem; font-size: .9rem; font-weight: 580; cursor: pointer }
+#tools svg { width: 1.1rem; height: 1.1rem }
+#tools[aria-expanded=true] { border-color: #e6ba89 }
+.panel { position: absolute; bottom: calc(100% + .55rem); right: 0; width: min(16rem, calc(100vw - 2rem)); padding: .3rem .9rem; border-radius: 1.1rem }
+.panel label { min-height: 3.25rem; padding: .4rem 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .9rem; cursor: pointer }
+.panel label + label { border-top: 1px solid #7283995e }
+.panel input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: #edc49a }
+:focus-visible { outline: 3px solid #ffdaae; outline-offset: 3px }
+@supports (backdrop-filter: blur(1rem)) {
+  @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+    #tools, .panel { background: #223143dd; backdrop-filter: blur(1rem) }
+  }
+}
+@media (max-width: 56rem) {
+  .plate { position: relative; inset: auto; margin: 1.3rem clamp(1rem, 4vw, 4rem) 0 }
+  h1 { margin-block: .2rem .3rem }
+  .chart { width: min(96%, 66vh, 44rem) }
+  .sky { padding-block: 1rem 5.55rem }
+}
+@media (prefers-contrast: more) {
+  .mesh, .frame { stroke: #9fafc0; opacity: .9 }
+  footer, .plate p { color: white }
+}
+@media (forced-colors: active) {
+  .mesh, .frame { stroke: GrayText }
+  .coordinates, .star-name { fill: CanvasText; stroke: none }
+  #stars circle, #stars path { fill: CanvasText }
+  #line-layer { stroke: LinkText }
+  :focus-visible { outline-color: Highlight }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg class="mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11.5" stroke="currentColor"/><path d="m18.6 6.3-2.3 9.6-7 5.8 2.5-9.7z" stroke="currentColor"/><path d="m18.6 6.3-6.8 5.7 4.5 3.9z" fill="currentColor"/></svg>
+  Sidereal Atlas
+</header>
+<div class="plate"><div class="kicker">Equatorial chart</div><h1>Orion</h1><p>The Hunter</p></div>
+<section class="sky" aria-label="Star chart and tools">
+<svg class="chart" viewBox="0 0 640 640" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Orion star chart</title>
+  <desc id="chart-desc">North is up and east is left. Three bright stars form Orion’s diagonal belt between the shoulders and feet.</desc>
+  <defs>
+    <clipPath id="disc"><circle cx="320" cy="320" r="281"/></clipPath>
+    <radialGradient id="glow"><stop stop-color="#d4e9ff" stop-opacity=".48"/><stop offset=".23" stop-color="#a8d2ff" stop-opacity=".21"/><stop offset="1" stop-color="#70a5ea" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm"><stop stop-color="#ffdea9" stop-opacity=".75"/><stop offset=".23" stop-color="#f5ae83" stop-opacity=".29"/><stop offset="1" stop-color="#ee9058" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#disc)">
+    <g class="mesh" id="grid"></g>
+    <g id="line-layer" style="display:none" fill="none" stroke="#d5aa80" stroke-width="1.65"></g>
+    <g id="stars"></g><g id="name-layer" style="display:none"></g>
+  </g>
+  <circle class="frame" cx="320" cy="320" r="282"/><circle class="mesh" cx="320" cy="320" r="295"/>
+  <g class="frame" id="ticks"></g>
+  <g class="coordinates" text-anchor="middle"><text x="320" y="15">N</text><text x="320" y="634">S</text><text x="9" y="324">E</text><text x="631" y="324">W</text></g>
+</svg>
+<div class="dock">
+  <button type="button" id="tools" aria-controls="layers" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Chart tools</button>
+  <div class="panel" id="layers" role="group" aria-label="Chart layers" hidden>
+    <label for="lines">Constellation lines<input type="checkbox" id="lines"></label>
+    <label for="names">Star names<input type="checkbox" id="names"></label>
+  </div>
+</div>
+</section>
+<footer><span>Orion constellation</span><span class="axis">05h 35m &nbsp; −05° 23′</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+function draw(parent, tag, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+  parent.append(el);
+  return el;
+}
+const grid = byId("grid");
+for (let n = -5; n <= 5; n++) {
+  const p = 320 + 56*n;
+  draw(grid,"path",{d:"M "+p+" 25 Q "+(p-12*n)+" 320 "+p+" 615"});
+  draw(grid,"path",{d:"M 25 "+p+" Q 320 "+(p+10)+" 615 "+p});
+}
+const ticks = byId("ticks");
+for(let a=0; a<360; a+=2) {
+  draw(ticks,"path",{d:"M 320 25 v "+(a%10===0 ? 9 : 3),transform:"rotate("+a+" 320 320)"});
+}
+const stars = byId("stars");
+let seed = 1704;
+function random() { seed = (1664525*seed+1013904223)>>>0; return seed/4294967296 }
+for(let n=0;n<850;n++) {
+  const x = 38 + 564*random(), y = 38 + 564*random();
+  draw(stars,"circle",{cx:x,cy:y,r:.32+random()**3*1.1,fill:"#d2e1f2",opacity:.26+.6*random()});
+}
+// Approximate equatorial coordinates in hours of right ascension and degrees of declination.
+const catalog = [
+  ["Meissa",5.5856,9.934,2.1],["Betelgeuse",5.9195,7.407,4.8],
+  ["Bellatrix",5.4189,6.350,3.7],["Mintaka",5.5334,-.299,2.9],
+  ["Alnilam",5.6036,-1.202,3.1],["Alnitak",5.6793,-1.943,3.3],
+  ["Saiph",5.7959,-9.670,3.5],["Rigel",5.2423,-8.202,4.8],
+  ["",5.5906,-5.91,2],["",5.5881,-5.39,1.8],["",5.5807,-4.84,1.5],
+  ["",4.8307,6.96,1.9],["",4.8435,8.90,1.7],["",4.8540,5.60,1.5],
+  ["",4.9042,2.44,2.1],["",4.9758,1.71,1.7],["",6.0397,9.65,1.7],
+  ["",6.199,14.21,2.0],["",6.126,14.77,1.6]
+];
+const points = catalog.map(([,ra,dec]) => [320+(5.59-ra)*244,324-dec*16.2]);
+const lineLayer = byId("line-layer");
+for(const route of [[0,1,5,4,3,2,0],[5,6],[3,7],[4,10,9,8],[2,11,12],[11,13,14,15],[1,16,17,18]]) {
+  draw(lineLayer,"polyline",{points:route.map(i=>points[i].join(",")).join(" ")});
+}
+const labelPositions = [[9,-9],[11,-8],[11,-6],[10,-6],[13,12],[-12,8],[-11,10],[11,9]];
+catalog.forEach(([name,,,r],i) => {
+  const [cx,cy] = points[i], warm = i===1;
+  draw(stars,"circle",{cx,cy,r:r*6,fill:warm?"url(#warm)":"url(#glow)"});
+  if (r>2.4) {
+    const length = r*3.2;
+    draw(stars,"path",{d:"M 0 "+(-length)+" L .85 -1  "+length+" 0 1 1 0 "+length+" -1 1 "+(-length)+" 0 -.85 -1 Z",transform:"translate("+cx+" "+cy+") rotate(12)",fill:warm?"#ffd3a5":"#d7eaff",opacity:".75"});
+  }
+  draw(stars,"circle",{cx,cy,r,fill:warm?"#ffe8cd":"#eaf6ff"});
+  if (name) {
+    const [dx,dy] = labelPositions[i];
+    draw(byId("name-layer"),"text",{x:cx+dx,y:cy+dy,class:"star-name","text-anchor":dx<0?"end":"start"}).textContent=name;
+  }
+});
+const opener=byId("tools"), panel=byId("layers");
+function disclose(open) { panel.hidden=!open; opener.setAttribute("aria-expanded",String(open)) }
+opener.addEventListener("click",()=>disclose(panel.hidden));
+document.querySelector(".dock").addEventListener("keydown",event=>{
+  if(event.key==="Escape" && !panel.hidden) { event.preventDefault(); disclose(false); opener.focus() }
+});
+for(const [input,layer] of [["lines","line-layer"],["names","name-layer"]]) {
+  byId(input).checked=false;
+  byId(input).addEventListener("change",()=>{ byId(layer).style.display=byId(input).checked?"":"none" });
+}
+</script>
+</body>
+</html>

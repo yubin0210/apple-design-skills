@@ -10,6 +10,14 @@ tools.addEventListener("click", () => {
   actions.hidden = !actions.hidden;
   tools.setAttribute("aria-expanded", String(!actions.hidden));
 });
+tools.parentElement.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !actions.hidden) {
+    event.preventDefault();
+    actions.hidden = true;
+    tools.setAttribute("aria-expanded", "false");
+    tools.focus();
+  }
+});
 function togglePressed(button) {
   const pressed = button.getAttribute("aria-pressed") !== "true";
   button.setAttribute("aria-pressed", String(pressed));

@@ -50,6 +50,12 @@ Use framework text styles for title, body, and supporting information. Keep the 
 
 In the [runnable SwiftUI viewer](../examples/viewer/PhotoViewer.swift), the system toolbar owns the caption command. The floating disclosure, zoom and favorite buttons share a glass container on iOS 26+. Their state belongs to the viewer so collapsing the group keeps the selected zoom and favorite.
 
+Place a contextual group in the coordinate space of the content it controls. For a map, plot, or photograph inside a larger screen, attach `overlay(alignment:)` to the sized drawing surface. Attaching it to the outer navigation or scrolling screen can leave the buttons floating over empty space after the content ends. Reserve an edge of the drawing surface for controls so an expanded group leaves important labels visible. Use a wrapping or vertical arrangement when width or Dynamic Type demands it. If even that would cover the subject, give controls their own adjacent row.
+
+For example, in a vertical stack containing a heading, a chart and a legend, compose the chart as `plot.aspectRatio(1.4, contentMode: .fit).overlay(alignment: .bottomTrailing) { toolGroup.padding(8) }` before adding the legend. Choose a chart ratio and a control arrangement that fit this product. On compact widths allow the contents of the overlay to change axis without moving the whole group to the bottom of the screen.
+
+When testing disclosure, compare the collapsed and expanded **screenshots** with the bounds of the visible subject. Then enable one option at a time and collapse the tools. Verify the content actually changes as well as the accessibility value. A passing button test can miss a disconnected overlay or a control that updates only its own icon.
+
 1. Give each action a button and a stable semantic identity. Size the hit area, then apply `glassEffect` to that finished shape. Enable interactive glass on custom controls and keep an accessible action name as the visible symbol changes.
 2. Put the sibling effects in one `GlassEffectContainer`. Its spacing controls how close the glass surfaces must be before they join. Compare it with the gap in the stack. Increase the container spacing if the surfaces should join sooner.
 3. Associate each surface with its own `glassEffectID` in one namespace. Animate the group membership change. With Reduce Motion enabled, commit the same state directly. With Reduce Transparency enabled or on an older OS, present the same controls on opaque backgrounds.

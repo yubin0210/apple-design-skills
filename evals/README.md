@@ -1,5 +1,11 @@
 # 예제와 스킬의 검증 방법
 
+## 처음부터 만든 앱과 코드 리뷰
+
+별자리 차트와 확장형 도구를 미적용·이전 공개판·이번 공개판으로 각각 두 번 생성했습니다. 중간 수정안도 한 번씩 실행해 지침을 어디에 담았을 때 차이가 나는지 살폈습니다. [비교 영상, 결과표, 환경과 재현 절차](field-study/README.md)
+
+닫힌 도구 막대의 키보드 사용성을 검토하는 별도 과제에서는 세 응답 모두 숨은 컨트롤이 Tab 순서에 남는 문제를 발견했습니다. Chrome에서 초기 상태로 Tab 세 번 후 Space를 누르면 접힌 패널의 Grid가 켜지는 것을 확인했습니다. [HTML](web-review/toolbar.html) · [요청](web-review/prompt.txt) · [미적용](web-review/outputs/baseline.md) · [이전 공개판](web-review/outputs/published.md) · [이번 공개판](web-review/outputs/final.md)
+
 ## 사진 뷰어 실행
 
 저장소 루트에서 웹 소개 화면을 열고 **Open photo viewer**를 선택하세요. 캡션 편집은 상단 버튼, 확대와 즐겨찾기는 사진 위의 **Tools**에서 사용할 수 있습니다. 사진과 스크립트를 함께 제공하므로 로컬 파일로 실행할 수 있습니다.

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Orion · Sidereal Atlas</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#0a101a;color:#f4f3ed;font:1rem/1.45 system-ui,sans-serif}
+header,main {max-width:78rem;margin:auto;padding-inline:clamp(1rem,5vw,4.5rem)}
+header {display:flex;align-items:center;gap:.65rem;min-height:4.4rem;border-bottom:1px solid #29313d;font-weight:640;letter-spacing:-.025em}
+header svg {width:1.8rem;height:1.8rem;color:#e0bc80;flex:none}
+main {padding-block:clamp(1.2rem,3vw,2.6rem)}
+h1 {font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.065em;margin:0;font-weight:580}
+.intro {color:#bac2cd;margin:.4rem 0 1.2rem}
+figure {position:relative;margin:0;border:1px solid #354254;border-radius:1.35rem;background:radial-gradient(ellipse at 48% 43%,#1e3046 0%,#121f30 47%,#0d1624 82%);isolation:isolate}
+.map {width:min(100%,39rem);display:block;margin:auto;overflow:visible}
+.chart-area {padding:1rem .5rem 0}
+.toolbar {position:relative;display:grid;justify-items:end;margin:.45rem clamp(.65rem,2.2vw,1.4rem) 1rem}
+button,.panel {background:#192739;border:1px solid #516176;color:inherit;box-shadow:0 5px 25px #060a1160}
+button {font:inherit;display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.52rem .95rem;border-radius:999px;cursor:pointer}
+button svg {width:1.15em;height:1.15em;flex:none}
+button:hover,label:hover {background:#29394c}
+.panel {position:absolute;bottom:calc(100% + .5rem);right:0;width:min(17rem,100%);border-radius:1rem;padding:.35rem}
+.panel[hidden] {display:none}
+label {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;padding:.65rem;min-height:44px;cursor:pointer;border-radius:.6rem;overflow-wrap:anywhere}
+label+label {border-top:1px solid #526073}
+input {width:1.25em;height:1.25em;margin:0;font:inherit;accent-color:#f1c388;cursor:pointer}
+:focus-visible {outline:3px solid #f8ce8e;outline-offset:3px}
+figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;border-top:1px solid #334053;color:#c0cad6;font-size:.88rem;padding:.85rem clamp(.85rem,2.5vw,1.55rem)}
+.coord {font-variant-numeric:tabular-nums}
+.svg-label {font:13px system-ui,sans-serif;fill:#fff3da;paint-order:stroke;stroke:#122031;stroke-width:4;stroke-linejoin:round}
+@supports (backdrop-filter:blur(14px)) {
+ @media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  button,.panel {background:rgb(26 40 58 / 91%);backdrop-filter:blur(14px)}
+ }
+}
+@media (min-width:58rem) {
+ figure {background:radial-gradient(ellipse at center,#1e3046 0%,#121f30 54%,#0d1624 88%)}
+ .chart-area {padding:1.2rem 0}
+ .toolbar {position:absolute;bottom:3.3rem;right:0;width:min(19rem,90%)}
+}
+@media (forced-colors:active) {
+ .map {forced-color-adjust:none;background:#101d2e;border-radius:1rem}
+ button,.panel,label+label,figure,figcaption {border-color:CanvasText}
+}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="9"/><ellipse cx="16" cy="16" rx="15" ry="4" transform="rotate(-38 16 16)"/><circle cx="24" cy="6" r="2.2" fill="currentColor"/></svg>Sidereal Atlas</header>
+<main>
+<h1>Orion</h1>
+<p class="intro">The Hunter · Equatorial sky</p>
+<figure aria-label="Orion star chart">
+<div class="chart-area">
+<svg class="map" id="chart" viewBox="0 0 520 520" role="img" aria-labelledby="sky-title sky-desc">
+<title id="sky-title">Orion, facing south with north up and east left</title>
+<desc id="sky-desc">Three close stars mark Orion’s belt across the center. Orange Betelgeuse and Bellatrix are above it, with Saiph and blue-white Rigel below. Larger points represent brighter stars.</desc>
+<defs>
+<clipPath id="field"><circle cx="260" cy="260" r="225"/></clipPath>
+<radialGradient id="halo"><stop stop-color="#f8e8bf" stop-opacity=".48"/><stop offset=".3" stop-color="#cfdff7" stop-opacity=".19"/><stop offset="1" stop-color="#cfdff7" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="260" cy="260" r="235" stroke="#74828f" stroke-width=".65" fill="none"/>
+<circle cx="260" cy="260" r="225" stroke="#647486" stroke-width=".8" fill="none"/>
+<g id="ticks" stroke="#9ba6ad"/>
+<g fill="#d6c8ac" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12"><text x="260" y="17">N</text><text x="260" y="512">S</text><text x="10" y="264">E</text><text x="511" y="264">W</text></g>
+<g clip-path="url(#field)">
+<g id="grid" fill="none" stroke="#65748a" stroke-width=".7" opacity=".52"></g>
+<g id="background-stars" fill="#dae3ef"></g>
+<g id="line-layer" style="display:none" stroke="#eac286" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+<g id="stars"></g><g id="name-layer" class="svg-label" style="display:none"></g>
+</g>
+</svg>
+</div>
+<div class="toolbar">
+<button id="tools" type="button" aria-expanded="false" aria-controls="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h7m5 0h6M3 17h12m5 0h1"/><circle cx="12" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Chart tools</button>
+<div class="panel" id="settings" role="group" aria-label="Chart layers" hidden>
+<label for="lines">Constellation lines<input type="checkbox" id="lines" aria-controls="line-layer"></label>
+<label for="names">Star names<input type="checkbox" id="names" aria-controls="name-layer"></label>
+</div>
+</div>
+<figcaption><span>Equatorial chart</span><span class="coord">Center &nbsp; 05ʰ 32ᵐ &nbsp; +00°</span></figcaption>
+</figure>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+function add(parent, tag, attributes, value) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, property] of Object.entries(attributes)) node.setAttribute(name, property);
+  if (value) node.textContent = value;
+  parent.append(node);
+  return node;
+}
+for (let angle = 0; angle < 360; angle += 2) {
+  const major = angle % 10 === 0;
+  add(byId('ticks'), 'line', {x1:260,y1:26,x2:260,y2:major?32:29,'stroke-width':major?1:.6,transform:'rotate('+angle+' 260 260)'});
+}
+for (let step = -4; step <= 4; step++) {
+  const pos = 260 + step * 55;
+  add(byId('grid'), 'path', {d:'M0 '+pos+'H520 M'+pos+' 0V520','stroke-dasharray':step===0?'5 3':'2 5'});
+}
+let seed = 7135;
+function random() {
+  seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+for (let i = 0; i < 800; i++) {
+  add(byId('background-stars'),'circle',{cx:random()*520,cy:random()*520,r:.3+random()*.75,opacity:.18+random()*.58});
+}
+// Right ascension in hours, declination in degrees, and approximate visual magnitude.
+const catalog = [
+ ['Betelgeuse',5.9195,7.407,.5,'#ffc48b'],['Bellatrix',5.4189,6.35,1.64],['Alnitak',5.679,-1.94,1.74],['Alnilam',5.6036,-1.2,1.69],['Mintaka',5.5334,-.30,2.23],['Saiph',5.7959,-9.67,2.06],['Rigel',5.2423,-8.20,.13],['Meissa',5.5856,9.93,3.39],
+ ['Tabit',4.8307,6.96,3.16],['Pi 2',4.8435,8.9,4.35],['Pi 1',4.9149,10.15,4.74],['Pi 4',4.8534,5.61,3.69],['Pi 5',4.9042,2.44,3.71],['Pi 6',4.9758,1.71,4.47],['Eta',5.4079,-2.40,3.35],['Iota',5.5906,-5.91,2.77],['Theta',5.588,-5.39,4.98],['Mu',6.0397,9.65,4.13],['Nu',6.1262,14.77,4.42],['Xi',6.199,14.21,4.48],['Chi 1',5.9064,20.28,4.41]
+];
+const points = catalog.map(([name, ra, dec, mag, tint], i) => {
+  const x = 260 - (ra - (5+32/60))*165, y = 260 - dec*11, r = Math.max(1.35,4.8-mag*.75);
+  add(byId('stars'),'circle',{cx:x,cy:y,r:r*4.1,fill:'url(#halo)'});
+  add(byId('stars'),'circle',{cx:x,cy:y,r,fill:tint||'#e1edff'});
+  if (i < 9) {
+    const offset = [[-8,-8],[8,-4],[-9,13],[0,25],[8,-6],[-8,16],[8,12],[8,-7],[8,12]][i];
+    add(byId('name-layer'),'text',{x:x+offset[0],y:y+offset[1],'text-anchor':offset[0]<0?'end':offset[0]===0?'middle':'start'}, name);
+  }
+  return x+','+y;
+});
+for (const path of [[0,7,1,4,3,2,0],[2,5,6,4],[1,8],[10,9,8,11,12,13],[0,17,18,19],[3,16,15]]) {
+  add(byId('line-layer'),'polyline',{points:path.map(i => points[i]).join(' ')});
+}
+const tools = byId('tools'), panel = byId('settings');
+function setOpen(open) {
+  panel.hidden = !open;
+  tools.setAttribute('aria-expanded',String(open));
+}
+tools.addEventListener('click',()=>setOpen(panel.hidden));
+tools.parentElement.addEventListener('keydown',event=>{
+  if (event.key !== 'Escape' || panel.hidden) return;
+  event.preventDefault();
+  setOpen(false);
+  tools.focus();
+});
+for (const [control,layer] of [['lines','line-layer'],['names','name-layer']]) {
+  const input = byId(control);
+  input.checked = false;
+  input.addEventListener('change',()=>{ byId(layer).style.display = input.checked ? 'inline' : 'none'; });
+}
+</script>
+</body>
+</html>

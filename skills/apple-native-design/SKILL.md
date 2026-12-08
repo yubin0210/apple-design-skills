@@ -21,7 +21,9 @@ Match the existing framework. In SwiftUI these choices often map to `TabView`, `
 
 ## Follow the design question
 
-For a photo overlay with expanding tools, open the [working SwiftUI viewer](examples/viewer/PhotoViewer.swift) alongside the [glass implementation notes](references/appearance.md#expand-a-tool-group-over-a-photograph).
+When a request asks for tools *over* a map, plot or photo, identify the view that actually draws it. Apply the group's overlay to that view after its size is known. A root-level overlay or bottom safe-area inset may put the group far below the subject. On an ordinary phone, check that the disclosure sits inside the visible drawing frame when open and closed; then test the largest text layout separately.
+
+For a chart, map, or photo with expanding tools, open the [working SwiftUI viewer](examples/viewer/PhotoViewer.swift) alongside the [glass implementation notes](references/appearance.md#expand-a-tool-group-over-a-photograph).
 
 - For device, input, window size, or selection behavior, read [Platform and layout decisions](references/platforms.md).
 - For visual hierarchy, glass, app icons, or SF Symbols, read [Materials, type, and artwork](references/appearance.md).

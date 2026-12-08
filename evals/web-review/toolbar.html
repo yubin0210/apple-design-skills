@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof sheet</title>
+<style>
+  body { font: 100%/1.5 system-ui; }
+  .tools { position: sticky; top: 0; }
+  .closed { opacity: 0; pointer-events: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid navy; }
+</style>
+<h1>Proof sheet</h1>
+<div class="tools">
+  <button id="opener" aria-expanded="false" aria-controls="panel">Photo tools</button>
+  <div id="panel" class="closed">
+    <button>Zoom</button>
+    <label><input type="checkbox">Grid</label>
+  </div>
+</div>
+<a href="#credit">Image credit</a>
+<footer id="credit">Photo archive</footer>
+<script>
+  const opener = document.querySelector('#opener');
+  const panel = document.querySelector('#panel');
+  opener.onclick = () => {
+    const closed = panel.classList.toggle('closed');
+    opener.setAttribute('aria-expanded', String(!closed));
+  };
+</script>
+</html>

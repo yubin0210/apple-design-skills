@@ -9,6 +9,14 @@
 | Edit in a modal sheet | Use a labeled native `dialog` opened with `showModal()` or the project's accessible dialog primitive. Choose initial focus, support Escape, and restore focus to the invoker or a logical successor. Coordinate dismissal with unsaved edits. | Tab and Shift+Tab stay in the modal. Escape and Cancel follow the same draft policy. Focus returns somewhere usable. [WAI dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
 | Disclose a navigation group | Use a button with an accessible name and synchronized expanded state. Keep ordinary site navigation as links. | Open and close with a keyboard. Closed content leaves the tab order. Focus remains visible at narrow widths. |
 
+### Contextual tools over a chart or image
+
+Attach the controls to the chart's positioned container. Expand the group with a native button and expose its state with `aria-expanded`. Keep independent layer settings in checkboxes or pressed buttons so hiding the group preserves them. For a transient floating panel, let Escape from the opener or its controls collapse it and focus the opener. Scope the key handler to that group so it does not consume Escape from a dialog or another widget.
+
+Test the open panel at 320 CSS px with a 200% root font size as a combined stress case. If a switch protrudes, inspect its row: use a shrinkable label track (for example `minmax(0, 1fr) auto`), allow the label to wrap, and cap the panel width to its containing surface. Check both horizontal overflow and the control's clickable rectangle; clipping can hide a layout failure.
+
+Inspect the actual graphic after each toggle with the group closed. A control can report “on” even if the drawing never changed. For an information-bearing chart, give the graphic a meaningful accessible description or a nearby text alternative for its data. Check the canvas or SVG surface over a bright area with zoomed text and reduced transparency; keep labels reachable when the controls reflow.
+
 ## Translucency that survives real content
 
 Apple's native material guidance puts controls in a distinct layer above content. In a browser, give a sticky bar a solid readable background first. Consider a translucent enhancement when seeing content move beneath the bar actually helps orientation. The following CSS is a web adaptation. Match tokens to the product and verify the foreground over the brightest and darkest items in the scroll path. [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials)

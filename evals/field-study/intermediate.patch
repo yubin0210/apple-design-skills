@@ -1,0 +1,32 @@
+--- a/skills/apple-native-design/SKILL.md
++++ b/skills/apple-native-design/SKILL.md
+@@ -24 +24 @@
+-For a photo overlay with expanding tools, open the [working SwiftUI viewer](examples/viewer/PhotoViewer.swift) alongside the [glass implementation notes](references/appearance.md#expand-a-tool-group-over-a-photograph).
++For a chart, map, or photo with expanding tools, open the [working SwiftUI viewer](examples/viewer/PhotoViewer.swift) alongside the [glass implementation notes](references/appearance.md#expand-a-tool-group-over-a-photograph).
+--- a/skills/apple-native-design/references/appearance.md
++++ b/skills/apple-native-design/references/appearance.md
+@@ -52,0 +53,4 @@
++Place a contextual group in the coordinate space of the content it controls. For a map, plot, or photograph inside a larger screen, attach `overlay(alignment:)` to the sized drawing surface. Attaching it to the outer navigation or scrolling screen can leave the buttons floating over empty space after the content ends. Reserve an edge of the drawing surface for controls so an expanded group leaves important labels visible. Use a wrapping or vertical arrangement when width or Dynamic Type demands it. If even that would cover the subject, give controls their own adjacent row.
++
++When testing disclosure, compare the collapsed and expanded **screenshots** with the bounds of the visible subject. Then enable one option at a time and collapse the tools. Verify the content actually changes as well as the accessibility value. A passing button test can miss a disconnected overlay or a control that updates only its own icon.
++
+--- a/skills/apple-web-design/examples/viewer/viewer.js
++++ b/skills/apple-web-design/examples/viewer/viewer.js
+@@ -11,0 +12,8 @@
++});
++tools.parentElement.addEventListener("keydown", event => {
++  if (event.key === "Escape" && !actions.hidden) {
++    event.preventDefault();
++    actions.hidden = true;
++    tools.setAttribute("aria-expanded", "false");
++    tools.focus();
++  }
+--- a/skills/apple-web-design/references/browser-behavior.md
++++ b/skills/apple-web-design/references/browser-behavior.md
+@@ -10,0 +11,6 @@
++
++### Contextual tools over a chart or image
++
++Attach the controls to the chart's positioned container. Expand the group with a native button and expose its state with `aria-expanded`. Keep independent layer settings in checkboxes or pressed buttons so hiding the group preserves them. For a transient floating panel, let Escape from the opener or its controls collapse it and focus the opener. Scope the key handler to that group so it does not consume Escape from a dialog or another widget.
++
++Inspect the actual graphic after each toggle with the group closed. A control can report “on” even if the drawing never changed. For an information-bearing chart, give the graphic a meaningful accessible description or a nearby text alternative for its data. Check the canvas or SVG surface over a bright area with zoomed text and reduced transparency; keep labels reachable when the controls reflow.

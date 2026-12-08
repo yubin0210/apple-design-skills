@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Orion · Night Atlas</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; font-family:system-ui,sans-serif; color:#edf0f3; background:#0d1016; --muted:#adb5c2; --gold:#f2ce8d }
+body { margin:0 }
+main { max-width:90rem; margin:auto; padding:clamp(1rem,3.5vw,3.75rem); padding-top:1.35rem }
+.mast,.heading,.readings,.brand,.projection,footer,.legend { display:flex; align-items:center }
+.mast { justify-content:space-between; gap:1rem; border-bottom:1px solid #31343b; padding-bottom:1.1rem }
+.brand { gap:.62rem; font-size:1.125rem; font-weight:650; letter-spacing:-.04em }
+.brand svg { width:1.85rem; height:1.85rem; color:var(--gold); flex:none }
+.projection,.readings dt,.coordinates,.legend,.plate { font-family:ui-monospace,monospace }
+.projection,.readings dt,.plate { text-transform:uppercase; letter-spacing:.13em; font-size:.68rem; color:var(--muted) }
+.heading { align-items:flex-end; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:clamp(1.55rem,3.5vw,3.4rem) 0 1.4rem }
+h1 { margin:0; font-weight:520; font-size:clamp(3rem,5.7vw,5.15rem); line-height:.97; letter-spacing:-.07em }
+.subtitle { margin:.65rem 0 0; color:var(--muted); font-size:1rem; letter-spacing:-.015em }
+.readings { flex-wrap:wrap; margin:0; gap:clamp(1rem,3vw,3.8rem) }
+.readings dd { margin:.35rem 0 0; font-size:.92rem }
+.chart { position:relative; isolation:isolate; border:1px solid #353b44; border-radius:1.1rem; background:#070d17; }
+.sky { display:block; width:100%; height:clamp(27rem,calc(100svh - 16rem),55rem); border-radius:inherit; background:radial-gradient(ellipse at 53% 50%,#172333 0%,#0d1724 45%,#070c14 100%) }
+.toolbox { position:absolute; top:.85rem; right:.85rem; display:grid; justify-items:end; gap:.45rem; max-width:calc(100% - 1.7rem); z-index:1 }
+.material { color:#f2f4f7; background:#202631; border:1px solid #49525f; box-shadow:0 4px 20px #0005 }
+@supports (backdrop-filter:blur(1rem)) {
+ @media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  .material { background:rgba(36,43,54,.86); backdrop-filter:blur(1rem) }
+ }
+}
+button,input { font:inherit }
+#tools { min-height:44px; display:flex; align-items:center; gap:.5rem; padding:.5rem .85rem; border-radius:100px; cursor:pointer; font-size:.875rem; font-weight:550 }
+#tools svg { width:1.1rem; height:1.1rem }
+#tools .chevron { width:.7rem; margin-left:.1rem }
+#tools[aria-expanded=true] .chevron { transform:rotate(180deg) }
+:focus-visible { outline:3px solid var(--gold); outline-offset:3px }
+#panel { border-radius:1rem; width:min(15.8rem,100%); max-width:100%; padding: .2rem .8rem }
+#panel[hidden] { display:none }
+.setting { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.8rem; min-height:48px; padding:.6rem 0; cursor:pointer; font-size:.9rem; overflow-wrap:anywhere; }
+.setting + .setting { border-top:1px solid #4a515c }
+.setting input { appearance:none; margin:0; width:2.4rem; height:1.4rem; background:#4c5562; border:1px solid #69727f; border-radius:1rem; display:grid; align-items:center; padding:2px; cursor:pointer }
+.setting input::before { content:""; width:calc(1.4rem - 6px); height:calc(1.4rem - 6px); border-radius:50%; background:white; box-shadow:0 1px 3px #0006 }
+.setting input:checked { background:#e9c380; border-color:#e9c380; justify-items:end }
+.setting input:checked::before { background:#212732 }
+footer { justify-content:space-between; flex-wrap:wrap; gap:.8rem; padding:.85rem .1rem; font-size:.75rem; color:var(--muted) }
+.legend { gap:.45rem; flex-wrap:wrap; font-size:.68rem }
+.star-dot { display:inline-block; width:5px; height:5px; border-radius:50%; background:#eef4ff }
+.star-dot:nth-of-type(2) { width:3px; height:3px; margin-left:4px }
+.star-dot:nth-of-type(3) { width:2px; height:2px; opacity:.65; margin-left:4px }
+@media (max-width:38rem) {
+ main { padding:.9rem .85rem }
+ .heading { gap:1.25rem; padding:1.35rem .2rem 1rem }
+ .readings { display:none }
+ .sky { height:clamp(28rem,calc(100svh - 13rem),44rem) }
+ .toolbox { right:.6rem; top:.6rem; max-width:calc(100% - 1.2rem) }
+}
+@media (forced-colors:active) {
+ .setting input { appearance:auto }
+ .setting input::before { content:none }
+ .chart { border-color:CanvasText }
+ .sky { forced-color-adjust:none }
+ .material { border-color:ButtonText }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor"><circle cx="15" cy="15" r="11"/><ellipse cx="15" cy="15" rx="6" ry="14" transform="rotate(44 15 15)"/><circle cx="15" cy="15" r="2" fill="currentColor"/></svg>Night Atlas</div>
+ <div class="projection">Epoch J2000</div>
+</header>
+<div class="heading">
+ <div><h1>Orion</h1><p class="subtitle">The Hunter · Equatorial star chart</p></div>
+ <dl class="readings"><div><dt>Right ascension</dt><dd class="coordinates">05h 35m</dd></div><div><dt>Declination</dt><dd class="coordinates">−01° 00′</dd></div></dl>
+</div>
+<section class="chart" aria-label="Orion star chart">
+ <svg class="sky" id="sky" role="img" aria-labelledby="chart-title chart-description">
+ <title id="chart-title">Equatorial chart of Orion</title>
+ <desc id="chart-description">North is up and east is left. Three evenly spaced stars form Orion’s Belt. Betelgeuse and Bellatrix mark the shoulders above it, with Saiph and Rigel marking the feet below.</desc>
+ <defs>
+  <radialGradient id="warm"><stop stop-color="#ffd093" stop-opacity=".64"/><stop offset=".2" stop-color="#efad77" stop-opacity=".24"/><stop offset="1" stop-color="#d5a076" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cool"><stop stop-color="#d6e6ff" stop-opacity=".66"/><stop offset=".22" stop-color="#b5cdfd" stop-opacity=".25"/><stop offset="1" stop-color="#96b5ed" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g id="field"></g><g id="grid"></g><g id="connections" style="display:none"></g><g id="stars"></g><g id="starNames" style="display:none"></g>
+ </svg>
+ <div class="toolbox">
+  <button type="button" class="material" id="tools" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h7m4 0h5M2 14h3m4 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Tools<svg class="chevron" viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor"><path d="m1 3 4 4 4-4"/></svg></button>
+  <div class="material" id="panel" role="group" aria-label="Chart layers" hidden>
+   <label class="setting" for="lines"><span>Constellation lines</span><input type="checkbox" id="lines"></label>
+   <label class="setting" for="names"><span>Star names</span><input type="checkbox" id="names"></label>
+  </div>
+ </div>
+</section>
+<footer><span class="plate">Orion · IAU Ori</span><span class="legend">Brighter <i class="star-dot"></i><i class="star-dot"></i><i class="star-dot"></i> Fainter</span></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const opener = byId('tools');
+const panel = byId('panel');
+function disclose(open) {
+ panel.hidden = !open;
+ opener.setAttribute('aria-expanded', String(open));
+}
+opener.addEventListener('click', () => disclose(panel.hidden));
+document.querySelector('.toolbox').addEventListener('keydown', event => {
+ if (event.key === 'Escape' && !panel.hidden) {
+  event.preventDefault();
+  disclose(false);
+  opener.focus();
+ }
+});
+for (const [control, layer] of [['lines','connections'], ['names','starNames']]) {
+ const checkbox = byId(control);
+ const sync = () => byId(layer).style.display = checkbox.checked ? '' : 'none';
+ checkbox.addEventListener('change', sync);
+ sync();
+}
+const sky = byId('sky');
+const ns = 'http://www.w3.org/2000/svg';
+function shape(tag, attrs, root, content) {
+ const element = document.createElementNS(ns, tag);
+ for (const [name,value] of Object.entries(attrs)) element.setAttribute(name,value);
+ if (content !== undefined) element.textContent = content;
+ root.appendChild(element);
+ return element;
+}
+// Coordinates are right ascension in hours, declination in degrees, and apparent magnitude.
+const catalog = [
+ ['Betelgeuse',5.9195,7.407,.50,-1,-1],['Bellatrix',5.4189,6.350,1.64,1,-1],
+ ['Alnitak',5.6793,-1.943,1.74,-1,1],['Alnilam',5.6036,-1.202,1.69,-1,-1],
+ ['Mintaka',5.5334,-.299,2.23,1,-1],['Saiph',5.7959,-9.669,2.06,-1,1],
+ ['Rigel',5.2423,-8.202,.13,1,1],['Meissa',5.5856,9.934,3.39,1,-1],
+ ['Hatsya',5.5906,-5.910,2.77,1,1]
+];
+function draw() {
+ const w=sky.clientWidth,h=sky.clientHeight;
+ if (!w || !h) return;
+ sky.setAttribute('viewBox','0 0 '+w+' '+h);
+ const [field,grid,connections,stars,names] = ['field','grid','connections','stars','starNames'].map(byId);
+ for (const layer of [field,grid,connections,stars,names]) layer.replaceChildren();
+ const unit=Math.min(w/18.5,(h-100)/25);
+ const x=ra => w*.50 + (5.5833-ra)*15*unit;
+ const y=dec => h*.52 - (dec+1)*unit;
+ let seed=382589;
+ const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ const noiseStar=(cx,cy,r,opacity,color)=>shape('circle',{cx,cy,r,opacity,fill:color},field);
+ for (let i=0;i<Math.min(3200,w*h/230);i++) {
+  const cx=random()*w,cy=random()*h,p=random(),color=random()>.87?'#e6c8af':'#d4e1f8';
+  noiseStar(cx,cy,.28+p*p*.87,.22+random()*.61,color);
+ }
+ for (let i=0;i<w*h/340;i++) {
+  const v=random(),a=random()+random()+random()-1.5;
+  noiseStar(w*(.27+.35*v)+a*w*.17,h*v,.3+random()*.5,.13+random()*.29,'#adc8e9');
+ }
+ const axisText={fill:'#90a1b7','font-family':'ui-monospace,monospace','font-size':10,'letter-spacing':'.5'};
+ for(let i=0;i<72;i++) {
+  const ra=i/3,cx=x(ra);
+  if(cx<24 || cx>w-24) continue;
+  shape('path',{d:'M'+cx+' 0v'+h,stroke:'#809ab5','stroke-opacity':'.16','stroke-dasharray':'2 5'},grid);
+  shape('text',{x:cx,y:h-13,'text-anchor':'middle',...axisText},grid,Math.floor(i/3)+'h '+String(i%3*20).padStart(2,'0')+'m');
+ }
+ for(let dec=-80;dec<=80;dec+=5) {
+  const cy=y(dec);
+  if(cy<32 || cy>h-33) continue;
+  shape('path',{d:'M0 '+cy+'h'+w,stroke:'#809ab5','stroke-opacity':'.16','stroke-dasharray':'2 5'},grid);
+  shape('text',{x:9,y:cy-5,...axisText},grid,(dec>0?'+':'')+dec+'°');
+ }
+ shape('text',{x:16,y:25,...axisText,fill:'#b9c6d6'},grid,'↑ N');
+ const points=catalog.map(([,ra,dec])=>[x(ra),y(dec)]);
+ for(const path of [[7,0,2,3,4,1,7],[2,5],[4,6],[3,8]]) {
+  shape('polyline',{points:path.map(i=>points[i].join(',')).join(' '),fill:'none',stroke:'#dec699','stroke-width':1.4,'stroke-opacity':.88},connections);
+ }
+ catalog.forEach(([name,ra,dec,mag,side,vertical],i)=>{
+  const [cx,cy]=points[i], radius=3.7-mag*.58, warm=i===0;
+  shape('circle',{cx,cy,r:radius*6.6,fill:'url(#'+(warm?'warm':'cool')+')'},stars);
+  const ray=radius*3;
+  shape('path',{d:'M'+(cx-ray)+' '+cy+'l'+(ray-.65)+' -.65L'+cx+' '+(cy-ray)+'l.65 '+(ray-.65)+'L'+(cx+ray)+' '+cy+'l-'+(ray-.65)+' .65L'+cx+' '+(cy+ray)+'l-.65 -'+(ray-.65)+'Z',fill:warm?'#ffe1b6':'#d7e8ff',opacity:'.82'},stars);
+  shape('circle',{cx,cy,r:radius,fill:warm?'#ffe7c2':'#eff5ff'},stars);
+  const len=name.length*6.9;
+  const anchor=side===1 && cx+len+8>w-5?-1:side===-1 && cx-len-8<5?1:side;
+  shape('text',{x:cx+anchor*7,y:cy+(vertical>0?16:-9),'text-anchor':anchor>0?'start':'end',fill:'#fff1d1','font-size':12,'font-family':'system-ui,sans-serif',stroke:'#111b28','stroke-width':3,'paint-order':'stroke'},names,name);
+ });
+}
+new ResizeObserver(draw).observe(sky);
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "runtime": "26.0",
+    "failures": []
+  },
+  "published": {
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "runtime": "26.0",
+    "failures": []
+  },
+  "revised": {
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "runtime": "26.0",
+    "failures": []
+  },
+  "final": {
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "runtime": "26.0",
+    "failures": []
+  }
+}

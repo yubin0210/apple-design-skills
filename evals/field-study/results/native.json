@@ -1,0 +1,172 @@
+{
+  "baseline": {
+    "18": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (362.0, 804.0) is outside plot (0.0, 193.0, 402.0, 410.0)"
+      ],
+      "geometry": "plot=(0.0, 193.0, 402.0, 410.0) opener=(338.0, 780.0, 48.0, 48.0)",
+      "changed_pixels_off_to_lines": 9076,
+      "changed_pixels_lines_to_names": 14272
+    },
+    "26": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (362.0, 804.0) is outside plot (0.0, 193.0, 402.0, 410.0)"
+      ],
+      "geometry": "plot=(0.0, 193.0, 402.0, 410.0) opener=(338.0, 780.0, 48.0, 48.0)",
+      "changed_pixels_off_to_lines": 9076,
+      "changed_pixels_lines_to_names": 10025
+    }
+  },
+  "published": {
+    "18": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (336.7982119546274, 806.0) is outside plot (20.0, 164.66666666666666, 362.0, 370.0)"
+      ],
+      "geometry": "plot=(20.0, 164.66666666666666, 362.0, 370.0) opener=(287.6593259968814, 782.0, 98.34067400311852, 48.0)",
+      "changed_pixels_off_to_lines": 6479,
+      "changed_pixels_lines_to_names": 16037
+    },
+    "26": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (336.83333333333326, 806.0) is outside plot (20.0, 164.66666666666666, 362.0, 370.0)"
+      ],
+      "geometry": "plot=(20.0, 164.66666666666666, 362.0, 370.0) opener=(287.66666666666663, 782.0, 98.33333333333331, 48.0)",
+      "changed_pixels_off_to_lines": 6479,
+      "changed_pixels_lines_to_names": 7969
+    }
+  },
+  "revised": {
+    "18": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (365.0, 807.0) is outside plot (20.0, 342.6666666666667, 362.0, 233.33333333333331)"
+      ],
+      "geometry": "plot=(20.0, 342.6666666666667, 362.0, 233.33333333333331) opener=(340.0, 782.0, 50.0, 50.0)",
+      "changed_pixels_off_to_lines": 7280,
+      "changed_pixels_lines_to_names": 10085
+    },
+    "26": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (365.0, 807.0) is outside plot (20.0, 342.6666666666667, 362.0, 233.33333333333331)"
+      ],
+      "geometry": "plot=(20.0, 342.6666666666667, 362.0, 233.33333333333331) opener=(340.0, 782.0, 50.0, 50.0)",
+      "changed_pixels_off_to_lines": 7280,
+      "changed_pixels_lines_to_names": 7157
+    }
+  },
+  "final": {
+    "18": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [],
+      "geometry": "plot=(16.0, 155.66666666666666, 370.0, 521.3333333333333) opener=(324.0, 615.0, 50.0, 50.0)",
+      "changed_pixels_off_to_lines": 8252,
+      "changed_pixels_lines_to_names": 18859
+    },
+    "26": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [],
+      "geometry": "plot=(16.0, 155.66666666666666, 370.0, 521.3333333333333) opener=(324.0, 615.0, 50.0, 50.0)",
+      "changed_pixels_off_to_lines": 8252,
+      "changed_pixels_lines_to_names": 9296
+    }
+  },
+  "baseline-2": {
+    "18": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [],
+      "geometry": "plot=(0.0, 62.0, 402.0, 778.0) opener=(284.0, 782.0, 104.0, 46.0)",
+      "changed_pixels_off_to_lines": 18518,
+      "changed_pixels_lines_to_names": 70770
+    },
+    "26": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [],
+      "geometry": "plot=(0.0, 62.0, 402.0, 778.0) opener=(284.0, 782.0, 104.0, 46.0)",
+      "changed_pixels_off_to_lines": 18518,
+      "changed_pixels_lines_to_names": 55718
+    }
+  },
+  "published-2": {
+    "18": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (343.71878465016675, 808.0) is outside plot (18.0, 220.0, 366.0, 366.0)"
+      ],
+      "geometry": "plot=(18.0, 220.0, 366.0, 366.0) opener=(297.60590203603107, 784.0, 92.39409796396893, 48.0)",
+      "changed_pixels_off_to_lines": 6235,
+      "changed_pixels_lines_to_names": 13017
+    },
+    "26": {
+      "passedTests": 2,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [
+        "XCTAssertTrue failed - Opener center (343.83333333333326, 808.0) is outside plot (18.0, 220.0, 366.0, 366.0)"
+      ],
+      "geometry": "plot=(18.0, 220.0, 366.0, 366.0) opener=(297.66666666666663, 784.0, 92.33333333333331, 48.0)",
+      "changed_pixels_off_to_lines": 6226,
+      "changed_pixels_lines_to_names": 8537
+    }
+  },
+  "final-2": {
+    "18": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "18.6",
+      "failures": [],
+      "geometry": "plot=(16.0, 167.0, 370.0, 552.3333333333334) opener=(326.0, 659.3333333333333, 48.0, 48.000000000000114)",
+      "changed_pixels_off_to_lines": 8774,
+      "changed_pixels_lines_to_names": 17748
+    },
+    "26": {
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "runtime": "26.0",
+      "failures": [],
+      "geometry": "plot=(16.0, 167.0, 370.0, 552.3333333333334) opener=(326.0, 659.3333333333333, 48.0, 48.000000000000114)",
+      "changed_pixels_off_to_lines": 8774,
+      "changed_pixels_lines_to_names": 9548
+    }
+  }
+}

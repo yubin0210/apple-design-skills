@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Night Atlas · Orion</title>
+<style>
+* {box-sizing:border-box}
+:root {font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#f1f5ff;background:#050a14}
+body {margin:0}
+main {position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 64% 48%,#172941 0, #0c192c 34%, #070f1e 65%, #040912 100%);overflow:hidden}
+header,footer,.chart-area {width:min(100%,1024px);margin-inline:auto}
+header {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding: max(24px,env(safe-area-inset-top)) clamp(20px,5vw,52px) 0;z-index:3}
+.brand {display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.025em}
+.brand-icon {width:29px;height:29px}
+button,input {font:inherit}
+button {cursor:pointer}
+#tools {display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #869ab33f;border-radius:30px;padding:9px 16px;background:#1b2939;color:#f1f5ff;font-weight:550}
+#tools svg {width:17px;height:17px}
+#tools[aria-expanded=true] {background:#2b4157;border-color:#7290ab}
+button:focus-visible,input:focus-visible {outline:3px solid #a2d8ff;outline-offset:4px}
+.tools-wrap {position:relative}
+.controls {position:absolute;right:0;top:calc(100% + 10px);width:min(245px,calc(100vw - 40px));padding:5px 15px;background:#172435;border:1px solid #526078;border-radius:19px;box-shadow:0 12px 35px #0008}
+.controls label {display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:52px;font-size:14px;cursor:pointer}
+.controls label + label {border-top:1px solid #344456}
+.controls input {appearance:none;position:relative;width:37px;height:23px;border:1px solid #66798e;border-radius:20px;background:#344354;cursor:pointer}
+.controls input::after {content:"";position:absolute;width:15px;height:15px;top:3px;left:3px;border-radius:50%;background:white}
+.controls input:checked {background:#38856d;border-color:#73bba4}
+.controls input:checked::after {left:17px}
+.chart-area {position:relative;display:grid;place-items:center;flex:1;min-height:390px}
+#chart {width:min(100%,720px);height:clamp(390px,65svh,740px);display:block;overflow:visible}
+.chart-note {position:absolute;bottom:.5rem;right:clamp(20px,5vw,52px);font:10px ui-monospace,monospace;color:#a9bdd1;letter-spacing:.08em}
+.chart-note::before {content:"";display:inline-block;width:28px;height:4px;border:1px solid currentColor;border-top:0;margin:0 7px 2px 0}
+footer {display:flex;align-items:flex-end;justify-content:space-between;padding:12px clamp(20px,5vw,52px) max(30px,env(safe-area-inset-bottom));gap:18px}
+.kicker {font:600 10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em;color:#a0bfd8;margin:0 0 6px}
+h1 {font-size:clamp(48px,7vw,76px);letter-spacing:-.07em;line-height:.97;margin:0}
+.sub {margin:8px 0 0;color:#b2c0d3;font-size:15px}
+dl {margin:0;display:grid;grid-template-columns:auto auto;gap:4px 12px;font:11px/1.5 ui-monospace,monospace}
+dt {color:#9aadc4}
+dd {margin:0;color:#e1e9f6;text-align:right}
+[hidden] {display:none!important}
+@media(max-width:360px){footer{align-items:flex-start;flex-direction:column}.chart-note{bottom:0}dl{display:flex;gap:8px}}
+@media (prefers-contrast:more){.controls,#tools {background:#071120;border-color:white}.sub,.kicker,.chart-note,dt {color:white}}
+@media (forced-colors:active){.controls input {appearance:auto}.controls input::after {display:none}#chart {forced-color-adjust:none;background:#071120}.controls,#tools {background:Canvas;color:CanvasText}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="#b6d4f1" stroke-width="1.3"><circle cx="16" cy="16" r="10"/><ellipse cx="16" cy="16" rx="15" ry="5" transform="rotate(-36 16 16)"/></g><circle cx="24" cy="7" r="2.2" fill="#fff4de"/></svg>Night Atlas</div>
+<div class="tools-wrap">
+<button id="tools" type="button" aria-expanded="false" aria-controls="layers"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h6m4 0h6M2 14h10m4 0h2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg>Chart tools</button>
+<div id="layers" class="controls" role="group" aria-label="Chart layers" hidden>
+<label for="lines">Constellation lines<input id="lines" type="checkbox"></label>
+<label for="names">Star names<input id="names" type="checkbox"></label>
+</div></div>
+</header>
+<section class="chart-area" aria-label="Star chart">
+<svg id="chart" viewBox="0 0 400 420" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Orion star chart</title>
+<desc id="chart-desc">Three stars slant across Orion’s belt. Betelgeuse and Bellatrix mark the shoulders, with Rigel and Saiph below.</desc>
+<defs>
+<radialGradient id="glow"><stop stop-color="currentColor" stop-opacity=".58"/><stop offset=".25" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="65" height="65" patternUnits="userSpaceOnUse" patternTransform="rotate(-13 200 210)"><path d="M0 65V0H65" fill="none" stroke="#b2cae2" stroke-opacity=".105" stroke-width=".65"/></pattern>
+</defs>
+<rect x="-600" y="-120" width="1600" height="670" fill="url(#grid)"/>
+<g id="field"></g>
+<g id="paths" fill="none" stroke="#91c6e9" stroke-width="1.3" stroke-linejoin="round" opacity=".78" hidden></g>
+<g id="stars"></g>
+<g id="labels" font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-size="10" fill="#edf7ff" stroke="#102034" stroke-width="3" paint-order="stroke" hidden></g>
+</svg>
+<div class="chart-note" aria-hidden="true">5°</div>
+</section>
+<footer><div><p class="kicker">Equatorial constellation</p><h1>Orion</h1><p class="sub">The Hunter</p></div>
+<dl><dt>RA</dt><dd>05h 35m</dd><dt>Dec</dt><dd>−05° 23′</dd></dl></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const svgNS = 'http://www.w3.org/2000/svg';
+function draw(group, tag, attrs) {
+  const element = document.createElementNS(svgNS, tag);
+  for (const [key,value] of Object.entries(attrs)) element.setAttribute(key,value);
+  byId(group).appendChild(element);
+  return element;
+}
+let seed = 21831;
+function random() { seed = (1664525*seed+1013904223)>>>0; return seed/4294967296; }
+for (let i=0;i<1750;i++) {
+  const x=random()*1600-600, y=random()*660-120;
+  const r=.19+random()**3*.93;
+  draw('field','circle',{cx:x,cy:y,r,fill:'#dbeaff',opacity:.23+random()*.55});
+}
+// Right ascension in hours and declination in degrees, north up and east left.
+const catalog = [
+  ['Betelgeuse',5.9195,7.407,3.35,'#ffc18f'],
+  ['Bellatrix',5.4189,6.35,2.45,'#b6ddff'],
+  ['Alnitak',5.6793,-1.943,2.15,'#b6ddff'],
+  ['Alnilam',5.6036,-1.202,2.55,'#dceeff'],
+  ['Mintaka',5.5334,-.299,2.05,'#c5e5ff'],
+  ['Saiph',5.7959,-9.67,2.4,'#d4ebff'],
+  ['Rigel',5.2423,-8.202,3.5,'#aad8ff'],
+  ['Meissa',5.5856,9.934,1.53,'#d5e4ff'],
+  ['Hatysa',5.5905,-5.91,1.4,'#c7e4ff']
+];
+const coords = catalog.map(([,ra,dec])=>[200-(ra-5.58)*212,208-dec*14.1]);
+const labelOffsets = [[-9,0],[10,0],[-8,12],[-14,-14],[9,-8],[-9,3],[10,4],[9,-3],[10,4]];
+for (const sequence of [[0,7,1,4,3,2,0],[2,5,6,4],[3,8]]) {
+  draw('paths','polyline',{points:sequence.map(i=>coords[i].join(',')).join(' ')});
+}
+catalog.forEach(([name,ra,dec,r,color],i)=>{
+  const [x,y]=coords[i], [dx,dy]=labelOffsets[i];
+  draw('stars','circle',{cx:x,cy:y,r:r*6,fill:'url(#glow)',color});
+  if (r>3) draw('stars','path',{d:`M ${x-r*2.5} ${y}h${r*5} M ${x} ${y-r*2.5}v${r*5}`,stroke:color,'stroke-width':.65,opacity:.75});
+  draw('stars','circle',{cx:x,cy:y,r,fill:color});
+  draw('stars','circle',{cx:x,cy:y,r:r*.44,fill:'#fff'});
+  draw('labels','text',{x:x+dx,y:y+dy,'text-anchor':dx<0?'end':'start'}).textContent=name;
+});
+const tools=byId('tools'), layers=byId('layers');
+function setOpen(open) {
+  layers.hidden=!open;
+  tools.setAttribute('aria-expanded',String(open));
+}
+tools.addEventListener('click',()=>setOpen(layers.hidden));
+for (const [input,group] of [['lines','paths'],['names','labels']]) {
+  const checkbox=byId(input);
+  checkbox.checked=false;
+  checkbox.addEventListener('change',()=>byId(group).toggleAttribute('hidden',!checkbox.checked));
+}
+document.querySelector('.tools-wrap').addEventListener('keydown',event=>{
+  if (event.key==='Escape' && !layers.hidden) {
+    event.preventDefault();
+    setOpen(false);
+    tools.focus();
+  }
+});
+</script>
+</body>
+</html>

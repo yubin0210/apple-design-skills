@@ -17,6 +17,8 @@ Identify the page's job and inspect the existing design tokens, components, rout
 
 For responsive composition, typography, and measured examples, read [Reading the Apple Design page](references/composition.md). For a sticky bar, settings form, dialog, or accessibility review, read [Browser controls and verification](references/browser-behavior.md).
 
+For a floating tools panel, check the open state at a narrow viewport **with enlarged text**. Let long labels wrap inside the available inline size and reserve room for their controls. Verify the rightmost control stays inside the viewport and Escape returns focus to the opener.
+
 For an executable example of a product overview and its working surface, open the [photo study](examples/viewer/index.html) and compare its [viewer](examples/viewer/viewer.html).
 
 Use HTML semantics for the interaction. A destination has an href, a command has a button, and a Boolean setting has a labeled input. Translate Apple visual ideas through the project's CSS and browser behavior. The HIG describes native platforms. When explaining a choice, identify whether it comes from a HIG principle, an observed Apple webpage, a web standard, or this project's design judgment.
